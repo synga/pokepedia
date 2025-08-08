@@ -1,6 +1,6 @@
 import { DetailsPage } from './../details/details.page';
 import { of } from 'rxjs';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DebugElement } from '@angular/core';
 import { ComponentFixture, inject, TestBed, waitForAsync } from '@angular/core/testing';
 import { PokedexService } from 'src/app/services/pokedex.service';
@@ -9,6 +9,7 @@ import { HomePage } from './home.page';
 import { POKEMON } from 'src/assets/mock/pokemon.mock';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Location } from '@angular/common';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('HomePage', () => {
   let component: HomePage;
@@ -21,12 +22,12 @@ describe('HomePage', () => {
     const pokedexSpy = jasmine.createSpyObj(PokedexService, ['getPokemonList', 'getPokemonByID', 'getPokemonByName']);
 
     await TestBed.configureTestingModule({
-      declarations: [HomePage],
-      providers: [{ provide: PokedexService, useValue: pokedexSpy }],
-      imports: [HttpClientTestingModule, RouterTestingModule.withRoutes([
-        { path: ':id', component: DetailsPage }
-      ])],
-    })
+    declarations: [HomePage],
+    imports: [RouterTestingModule.withRoutes([
+            { path: ':id', component: DetailsPage }
+        ])],
+    providers: [{ provide: PokedexService, useValue: pokedexSpy }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+})
       .compileComponents();
   });
 

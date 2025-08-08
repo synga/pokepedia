@@ -1,10 +1,11 @@
 import { POKEMON_LIST } from './../../assets/mock/pokemon-list.mock';
 import { Pokemon } from './../models/pokemon.model';
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { PokedexService } from './pokedex.service';
 import { environment } from 'src/environments/environment';
 import { POKEMON } from 'src/assets/mock/pokemon.mock';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('PokedexService', () => {
   let service: PokedexService;
@@ -15,9 +16,9 @@ describe('PokedexService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [PokedexService]
-    });
+    imports: [],
+    providers: [PokedexService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     service = TestBed.inject(PokedexService);
     httpTesting = TestBed.inject(HttpTestingController);
   });
