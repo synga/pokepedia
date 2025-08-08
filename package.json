@@ -5,7 +5,7 @@
     "email": "syn.ga91@gmail.com",
     "url": "https://gabrielbarreto.dev"
   },
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -13,25 +13,36 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "postinstall": "ngcc",
     "compodoc": "compodoc -p tsconfig.json src --serve",
     "docker:build": "docker build -t synga/pokedpedia .",
-    "docker:run": "docker run -d --name imdb-producao -p 80:80 synga/pokedpedia"
+    "docker:run": "docker run -d --name imdb-producao -p 80:80 synga/pokedpedia",
+    "compodoc:build": "compodoc -p tsconfig.doc.json",
+    "compodoc:build-and-serve": "compodoc -p tsconfig.doc.json -s",
+    "compodoc:serve": "compodoc -s"
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
   },
   "private": true,
   "dependencies": {
     "@angular/animations": "^20.1.6",
-    "@angular/cdk": "^10.2.7",
+    "@angular/cdk": "^20.1.5",
     "@angular/common": "^20.1.6",
     "@angular/compiler": "^20.1.6",
     "@angular/core": "^20.1.6",
     "@angular/forms": "^20.1.6",
-    "@angular/material": "^10.2.7",
+    "@angular/material": "^20.1.5",
     "@angular/platform-browser": "^20.1.6",
     "@angular/platform-browser-dynamic": "^20.1.6",
     "@angular/router": "^20.1.6",
     "@angular/service-worker": "^20.1.6",
-    "ngx-indexed-db": "^6.1.2",
     "rxjs": "~6.6.0",
     "tslib": "^2.0.0",
     "zone.js": "~0.15.1"
@@ -40,24 +51,14 @@
     "@angular-devkit/build-angular": "20.1.5",
     "@angular/cli": "^20.1.5",
     "@angular/compiler-cli": "^20.1.6",
-    "@compodoc/compodoc": "^1.1.11",
-    "@types/jasmine": "~3.6.0",
-    "@types/jasminewd2": "~2.0.3",
-    "@types/node": "^12.11.1",
-    "codelyzer": "^6.0.0",
-    "jasmine-core": "~3.6.0",
-    "jasmine-spec-reporter": "~5.0.0",
-    "karma": "~6.4.4",
-    "karma-chrome-launcher": "~3.1.0",
-    "karma-coverage-istanbul-reporter": "~3.0.2",
-    "karma-jasmine": "~4.0.0",
-    "karma-jasmine-html-reporter": "^1.5.0",
-    "protractor": "~7.0.0",
-    "ts-node": "~8.3.0",
-    "tslint": "~6.1.0",
+    "@compodoc/compodoc": "^1.1.26",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.8.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.8.3"
-  },
-  "overrides": {
-    "stylus": "0.0.1-security"
   }
 }
