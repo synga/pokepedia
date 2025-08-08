@@ -123,7 +123,6 @@
       }
     }
   },
-  "defaultProject": "pokedex",
   "cli": {
     "analytics": "c1e2253a-c0ea-47d7-9b24-9a529ae5925f"
   }

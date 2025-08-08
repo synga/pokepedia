@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { PokedexService } from 'src/app/services/pokedex.service';
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 /**
@@ -34,15 +34,15 @@ export class GamePage implements OnInit {
   /**
    * Form para o usuário marcar as gerações que ele quer visualizar os pokémons no jogo
    */
-  public generationsForm: FormGroup = new FormGroup({
-    first: new FormControl(true),
-    second: new FormControl(false),
-    third: new FormControl(false),
-    fourth: new FormControl(false),
-    fifth: new FormControl(false),
-    sixth: new FormControl(false),
-    seventh: new FormControl(false),
-    eighth: new FormControl(false)
+  public generationsForm: UntypedFormGroup = new UntypedFormGroup({
+    first: new UntypedFormControl(true),
+    second: new UntypedFormControl(false),
+    third: new UntypedFormControl(false),
+    fourth: new UntypedFormControl(false),
+    fifth: new UntypedFormControl(false),
+    sixth: new UntypedFormControl(false),
+    seventh: new UntypedFormControl(false),
+    eighth: new UntypedFormControl(false)
   })
 
   /**
@@ -54,7 +54,7 @@ export class GamePage implements OnInit {
   /**
    * Campo para resposta com o nome do pokémon
    */
-  public answer: FormControl = new FormControl('', Validators.required);
+  public answer: UntypedFormControl = new UntypedFormControl('', Validators.required);
 
   /**
    * Condição da resposta. Se acertou é true, se não acertou é false, vazio é campo de input
