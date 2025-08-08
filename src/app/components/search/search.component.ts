@@ -21,9 +21,10 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
  * pai.
  */
 @Component({
-  selector: 'app-search',
-  templateUrl: './search.component.html',
-  styleUrls: ['./search.component.scss']
+    selector: 'app-search',
+    templateUrl: './search.component.html',
+    styleUrls: ['./search.component.scss'],
+    standalone: false
 })
 export class SearchComponent {
 

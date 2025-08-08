@@ -10,9 +10,10 @@ import { Location } from '@angular/common';
  * Página que exibe os detalhes de um pokémon
  */
 @Component({
-  selector: 'app-details',
-  templateUrl: './details.page.html',
-  styleUrls: ['./details.page.scss']
+    selector: 'app-details',
+    templateUrl: './details.page.html',
+    styleUrls: ['./details.page.scss'],
+    standalone: false
 })
 export class DetailsPage implements OnInit {
 

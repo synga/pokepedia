@@ -9,9 +9,10 @@ import { Component, Input } from '@angular/core';
  * da pra entender
  */
 @Component({
-  selector: 'app-pokestatus',
-  templateUrl: './pokestatus.component.html',
-  styleUrls: ['./pokestatus.component.scss']
+    selector: 'app-pokestatus',
+    templateUrl: './pokestatus.component.html',
+    styleUrls: ['./pokestatus.component.scss'],
+    standalone: false
 })
 export class PokestatusComponent {
 

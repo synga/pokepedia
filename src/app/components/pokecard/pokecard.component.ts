@@ -7,9 +7,10 @@ import { Component, Input, OnInit } from '@angular/core';
  * na home da aplicação
  */
 @Component({
-  selector: 'app-pokecard',
-  templateUrl: './pokecard.component.html',
-  styleUrls: ['./pokecard.component.scss']
+    selector: 'app-pokecard',
+    templateUrl: './pokecard.component.html',
+    styleUrls: ['./pokecard.component.scss'],
+    standalone: false
 })
 export class PokecardComponent implements OnInit {
 

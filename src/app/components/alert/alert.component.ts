@@ -8,9 +8,10 @@ import { Component } from '@angular/core';
  * não existe, de todo resto a API parece bem robusta.
  */
 @Component({
-  selector: 'app-alert',
-  templateUrl: './alert.component.html',
-  styleUrls: ['./alert.component.scss']
+    selector: 'app-alert',
+    templateUrl: './alert.component.html',
+    styleUrls: ['./alert.component.scss'],
+    standalone: false
 })
 export class AlertComponent {
 

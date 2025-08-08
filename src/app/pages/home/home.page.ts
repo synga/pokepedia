@@ -14,10 +14,11 @@ import { ngForAnimation } from 'src/assets/animations/animations';
  * lista de pokémons por tipo
  */
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.page.html',
-  styleUrls: ['./home.page.scss'],
-  animations: [ngForAnimation]
+    selector: 'app-home',
+    templateUrl: './home.page.html',
+    styleUrls: ['./home.page.scss'],
+    animations: [ngForAnimation],
+    standalone: false
 })
 export class HomePage implements OnInit {
 

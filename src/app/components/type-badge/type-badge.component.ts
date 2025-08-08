@@ -6,9 +6,10 @@ import { Component, Input, OnInit } from '@angular/core';
  * cor correspondente
  */
 @Component({
-  selector: 'app-type-badge',
-  templateUrl: './type-badge.component.html',
-  styleUrls: ['./type-badge.component.scss']
+    selector: 'app-type-badge',
+    templateUrl: './type-badge.component.html',
+    styleUrls: ['./type-badge.component.scss'],
+    standalone: false
 })
 export class TypeBadgeComponent implements OnInit {
 
